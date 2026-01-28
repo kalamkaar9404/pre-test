@@ -3,11 +3,12 @@
 #include <wasmedge/wasmedge.h>
 
 int main() {
+WasmEdge_Result res;
 WasmEdge_VMContext *example=WasmEdge_VMCreate(NULL,NULL);
 if(!example)return 1;
 
 WasmEdge_String str1=WasmEdge_StringCreateByCString("lib");
-WasmEdge_Result res=WasmEdge_VMRegisterModuleFromFile(example,str1,"lib.wasm");
+res=WasmEdge_VMRegisterModuleFromFile(example,str1,"lib.wasm");
 WasmEdge_StringDelete(str1);
 
 if(!WasmEdge_ResultOK(res))return 1;
