@@ -1,0 +1,6 @@
+# Ignore the app.exe and DLL
+app.exe
+wasmedge.dll
+
+# Ignore the SDK folder
+SDK/
